@@ -27,13 +27,18 @@ jobs:
     - name: Build
       run: |
         make clean all PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
+    - name: Build
+      working-directory: homebrew/PKGInstall
+      run: |
+        make clean all PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
 
     - name: Upload
       uses: actions/upload-artifact@v4
       with:
         name: Payload
-        path: websrv-ps5.elf
-        if-no-files-found: error
+        path: |
+          websrv-ps5.elf
+          homebrew/PKGInstall
 
   release:
     needs: build
