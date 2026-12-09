@@ -92,3 +92,4 @@ main(int argc, char** argv) {
   return sceAppInstUtilInstallByPackage(&metainfo, &pkginfo, &playgoinfo);
 }
 
+
